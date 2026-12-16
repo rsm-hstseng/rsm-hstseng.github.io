@@ -8,5 +8,6 @@ listing:
     - projects/project4/index.qmd
     - projects/project5/index.qmd
     - projects/project6/index.qmd
+    - projects/project7/index.qmd
   type: grid
 ---

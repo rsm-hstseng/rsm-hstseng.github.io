@@ -445,7 +445,7 @@
     "href": "projects.html",
     "title": "My Projects",
     "section": "",
-    "text": "Credit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMolly Tseng\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit dashboard.\n\n\n\nMolly Tseng\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMolly Tseng\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nMolly Tseng\n\n\nJan 25, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Credit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMolly Tseng\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit dashboard.\n\n\n\nMolly Tseng\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMolly Tseng\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nRetail BI Pipeline on Databricks\n\n\nMedallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey, feeding a three-page Databricks AI/BI dashboard.\n\n\n\nMolly Tseng\n\n\nDec 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nMolly Tseng\n\n\nJan 25, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -810,5 +810,96 @@
     "title": "Marketplace Growth Intelligence",
     "section": "Tools",
     "text": "Tools\nPostgreSQL (CTEs, window functions, views, materialized views, indexes) · Python (pandas, SQLAlchemy, psycopg) · Streamlit · Plotly\nView the code on GitHub\nFigures on this page come from the project’s PostgreSQL marts. This is an independent portfolio project and is not affiliated with Olist."
+  },
+  {
+    "objectID": "projects/project7/index.html",
+    "href": "projects/project7/index.html",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "",
+    "text": "MGTA 457 · Business Intelligence Systems · Team of 2\nIs the business growing, where is the growth coming from, and which households should we grow or win back? Before a dashboard can answer that, the numbers behind it have to be right.\n\n\n2.6M transaction lines\n\n\n2,500 households · 102 weeks\n\n\n48 documented cleaning rules\n\n\n57/57 automated checks passed\n\n\n\nDatabricks Delta Lake Unity Catalog SQL Databricks AI/BI Genie"
+  },
+  {
+    "objectID": "projects/project7/index.html#at-a-glance",
+    "href": "projects/project7/index.html#at-a-glance",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "At a Glance",
+    "text": "At a Glance\n\n\n01 Medallion architecture\nRaw CSVs land untouched in Bronze, get typed and cleaned in Silver, and are modeled into a star schema and reporting marts in Gold.\n\n\n02 Flag, don’t delete\n18 data quality findings became 48 cleaning rules. Every row is kept: issues are flagged, and invalid rows are quarantined with a reason.\n\n\n03 Safe incremental loads\nA version-aware Delta MERGE handles new rows, corrections, late arrivals and reruns. All 8 simulated scenarios passed.\n\n\n04 Reconciled to the cent\nBronze, Silver and Gold all hold 2,595,732 lines and $8,057,463.08 in sales. 43 Gold checks must pass before a run completes."
+  },
+  {
+    "objectID": "projects/project7/index.html#the-problem",
+    "href": "projects/project7/index.html#the-problem",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "The Problem",
+    "text": "The Problem\nThe Complete Journey from dunnhumby covers two years of grocery purchases by 2,500 households: 276K baskets of 92K products, plus promotion, coupon and demographic data.\nThe business wants three views:\n\nBusiness performance: sales and shopping trends over time\nGrowth opportunities: what is driving sales growth\nCustomer retention: which households are at risk\n\nThe data makes this harder than it looks:\n\nNo calendar dates. Only relative day and week numbers (weeks 1–102) are available.\nStaggered enrollment. Households joined during weeks 1–20, so a naive “year 1 vs. year 2” comparison overstates growth.\nPartial demographics. Only 801 of the 2,500 households (32%) have demographic data.\n\nA dashboard is only as trustworthy as the pipeline behind it, so most of the work went into making the numbers reproducible, auditable and safe to reload."
+  },
+  {
+    "objectID": "projects/project7/index.html#my-role",
+    "href": "projects/project7/index.html#my-role",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "My Role",
+    "text": "My Role\nThis was a two-person project with Ben Hsu. I built the data pipeline and its quality layer:\n\nEnvironment setup: Unity Catalog, Bronze / Silver / Gold / QA schemas, landing volume\nBronze ingestion of the source files with tracking metadata\nData profiling: the 18 findings and 48 cleaning rules\nSilver cleaning, quarantine tables and cleaning audits\nIncremental test suite and the production version-aware MERGE\n\nBen built the Gold layer, the dashboard and the Genie space, and each of us reviewed the other’s work. We did the EDA, insights and presentation together."
+  },
+  {
+    "objectID": "projects/project7/index.html#architecture",
+    "href": "projects/project7/index.html#architecture",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Architecture",
+    "text": "Architecture\n\n\n\nMedallion pipeline: raw files → Bronze → Silver → Gold → Dashboard, with QA and audit tables alongside\n\n\n\n\nBronze · raw Every business field stored as STRING, plus source file, ingestion time and batch ID\n\n\nSilver · clean Cast types, trim and standardize, deduplicate, flag exceptions, MERGE on business keys\n\n\nGold · model 2 reference, 3 dimension and 3 fact tables, plus 7 reporting marts with shared KPI definitions\n\n\nDashboard 3 pages on a live SQL warehouse, with Genie for natural-language questions\n\n\nNotebooks run in a fixed, documented order on serverless compute: setup → Bronze → profiling → Silver → incremental tests → production MERGE → Gold → AI labels."
+  },
+  {
+    "objectID": "projects/project7/index.html#data-quality-cleaning",
+    "href": "projects/project7/index.html#data-quality-cleaning",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Data Quality & Cleaning",
+    "text": "Data Quality & Cleaning\n\nProfiling covered missing values, key uniqueness, data types, numeric distributions, financial precision, referential integrity and business-rule violations. It produced 18 findings, which became 48 documented cleaning rules.\n\n\n\n\n\n\n\n\nFinding\nRows\nHow it’s handled\n\n\n\n\nMissing product size\n30,607\nKeep as NULL\n\n\nMissing product category\n15\nLabel UNKNOWN\n\n\nHouseholds without demographics\n1,699\nKeep every household; demographics joined with a LEFT JOIN\n\n\nFuel & miscellaneous department lines\n28,109\nFlag; excluded from the revenue KPI\n\n\nExtremely large quantities\n23,101\nFlag\n\n\nZero quantity and zero sales\n14,428\nFlag; skipped in purchase-activity metrics\n\n\nQuantity but no sales value\n4,451\nFlag\n\n\nPositive discount values\n10\nFlag as adjustments; not assumed to be errors\n\n\n\nThree principles guided every rule:\n\n\nPRESERVE Keep the original values\nBronze is never edited, and Silver keeps every business value. 100% of records are retained.\n\n\nFLAG Mark issues, don’t drop them\nUnusual rows carry flags, so each KPI can decide whether to include them, consistently and transparently.\n\n\nQUARANTINE Reject with a reason\nRows that fail validation go to a quarantine table with the reason (invalid, duplicate, conflict), never into a silent drop.\n\n\nRESULT Clean on the first pass\n0 type-conversion failures, 0 duplicate business keys, and all four financial measures reconciled exactly between Bronze and Silver."
+  },
+  {
+    "objectID": "projects/project7/index.html#defining-reliable-metrics",
+    "href": "projects/project7/index.html#defining-reliable-metrics",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Defining Reliable Metrics",
+    "text": "Defining Reliable Metrics\n\nThe pipeline stores every transaction, and business rules apply at the KPI level, not the storage level:\n\nRevenue: excludes fuel, gift cards, coupons and deposits, which aren’t grocery sales. That turns $8,057,463.08 of recorded sales into $7,379,437.07 of merchandise revenue; the other $678,026.01 (8.4%) stays in the database.\nProduct metrics: count only rows tied to a valid product.\nPurchase activity: skip rows where quantity and sales are both zero.\nYear-over-year: compare matching seasonal windows only, so the enrollment ramp in weeks 1–20 doesn’t inflate growth.\nDays of the week: shown as Day 1–7. The data has no dates, so weekday names are never guessed.\n\n\nExcluded from a KPI ≠ deleted from the database. Because the full history is preserved, a metric definition can change later without re-ingesting anything."
+  },
+  {
+    "objectID": "projects/project7/index.html#incremental-processing-with-merge",
+    "href": "projects/project7/index.html#incremental-processing-with-merge",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Incremental Processing with MERGE",
+    "text": "Incremental Processing with MERGE\n\nReal data doesn’t arrive once. New baskets show up, old ones get corrected, and some records arrive late or out of order. Rather than reload 2.6M rows each time, the Silver layer uses a version-aware Delta MERGE keyed on basket ID + product ID:\n\nInvalid record → quarantine\nKey doesn’t exist yet → insert\nKey exists and the incoming version is newer → update\nKey exists and the incoming version is older or the same → ignore\n\nThe pipeline tracks event time, arrival time, batch ID and record version separately, which makes late and out-of-order data safe to handle.\nI tested it in an isolated QA environment with 7 simulated batches built from historical transactions, plus a replay:\n\n\n\nScenario\nResult\n\n\n\n\nInitial load\n1,357 inserted\n\n\nReplay the same batch (idempotency)\n0 changes\n\n\nNew records\n3,675 inserted\n\n\nCorrections to existing records\n10 updated\n\n\nLate-arriving records\n524 inserted\n\n\nOlder versions arriving after newer ones\n10 ignored\n\n\nInvalid record\n1 quarantined\n\n\nCorrected version of the invalid record\n1 reprocessed\n\n\n\n8/8 passed. The same logic then went into production: 2,595,732 real transactions, 0 duplicate keys, a $0.00 sales difference, and 0 changes on rerun."
+  },
+  {
+    "objectID": "projects/project7/index.html#quality-assurance",
+    "href": "projects/project7/index.html#quality-assurance",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Quality Assurance",
+    "text": "Quality Assurance\n\n\n6/6 Silver tables passed: retention, unique keys, financial totals, formats\n\n\n8/8 incremental scenarios passed: inserts, updates, late arrivals, reruns, recovery\n\n\n43/43 Gold checks passed: 22 structural and 21 reference checks\n\n\nEvery check writes its outcome to a QA table: run tests → compare results → record outcomes → flag failures. Critical Gold checks have to pass before a run can complete, so the dashboard never reads data that failed reconciliation."
+  },
+  {
+    "objectID": "projects/project7/index.html#gold-layer-data-model",
+    "href": "projects/project7/index.html#gold-layer-data-model",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Gold Layer & Data Model",
+    "text": "Gold Layer & Data Model\n\nThe Gold layer is a star schema with facts at three grains: sales line (basket × product, 2.6M rows), basket (276,484) and household-week (121,103). On top of it, 7 pre-aggregated reporting marts (weekly KPIs, day × hour, household segments, growth drivers, category, product and promotion exposure) each sit at the grain of the question they answer. KPIs are defined once and shared across dashboard pages."
+  },
+  {
+    "objectID": "projects/project7/index.html#dashboard",
+    "href": "projects/project7/index.html#dashboard",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Dashboard",
+    "text": "Dashboard\nThe Gold marts feed a three-page Databricks AI/BI dashboard on a live SQL warehouse, so its numbers always match the latest pipeline run:\n\nBusiness Performance: sales and shopping trends\nGrowth Opportunities: drivers of sales growth, with net price per unit shown next to trips and basket value to separate real growth from inflation\nCustomer Retention: households at risk\n\nA Genie space lets users ask questions in plain English, and ai_query labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable."
+  },
+  {
+    "objectID": "projects/project7/index.html#limitations",
+    "href": "projects/project7/index.html#limitations",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Limitations",
+    "text": "Limitations\n\nRecord versions and arrival order were simulated from the static historical dataset. There was no real update feed.\nThe production incremental MERGE covers the transactions table only.\nWith no calendar dates, seasonality can only be compared across matching week windows.\nDemographic analyses cover only the 32% of households with demographic data."
+  },
+  {
+    "objectID": "projects/project7/index.html#tools",
+    "href": "projects/project7/index.html#tools",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Tools",
+    "text": "Tools\nDatabricks (Unity Catalog, Delta Lake, serverless notebooks, SQL warehouse, AI/BI dashboards, Genie, ai_query) · SQL · Python\nTeam project for MGTA 457 Business Intelligence Systems at UC San Diego (Rady School of Management), with Ben Hsu. Diagrams are from our final presentation."
   }
 ]

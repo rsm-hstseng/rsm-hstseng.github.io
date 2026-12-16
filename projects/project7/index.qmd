@@ -1,0 +1,264 @@
+---
+title: "Retail BI Pipeline on Databricks"
+subtitle: "A tested Bronze → Silver → Gold pipeline for 2.6M grocery transactions"
+author: "Molly Tseng"
+date: "2026-12-09"
+image: images/architecture.png
+description: "Medallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby's The Complete Journey, feeding a three-page Databricks AI/BI dashboard."
+categories: [Data Engineering, Business Intelligence, Databricks]
+css: dunnhumby_style.css
+lightbox: true
+toc: true
+toc-depth: 2
+---
+
+::: {.sp-hero}
+[MGTA 457 · Business Intelligence Systems · Team of 2]{.sp-kicker}
+
+[Is the business growing, where is the growth coming from, and which households should we grow or win back? Before a dashboard can answer that, the numbers behind it have to be right.]{.sp-question}
+
+::: {.sp-stats}
+::: {.sp-stat}
+[2.6M]{.v}
+[transaction lines]{.l}
+:::
+::: {.sp-stat}
+[2,500]{.v}
+[households · 102 weeks]{.l}
+:::
+::: {.sp-stat}
+[48]{.v}
+[documented cleaning rules]{.l}
+:::
+::: {.sp-stat}
+[57/57]{.v}
+[automated checks passed]{.l}
+:::
+:::
+
+::: {.sp-tags}
+[Databricks]{} [Delta Lake]{} [Unity Catalog]{} [SQL]{} [Databricks AI/BI]{} [Genie]{}
+:::
+:::
+
+## At a Glance
+
+::: {.sp-cards}
+::: {.sp-card}
+[01]{.n}
+[Medallion architecture]{.t}
+
+Raw CSVs land untouched in Bronze, get typed and cleaned in Silver, and are modeled into a star schema and reporting marts in Gold.
+:::
+::: {.sp-card}
+[02]{.n}
+[Flag, don't delete]{.t}
+
+18 data quality findings became 48 cleaning rules. Every row is kept: issues are flagged, and invalid rows are quarantined with a reason.
+:::
+::: {.sp-card}
+[03]{.n}
+[Safe incremental loads]{.t}
+
+A version-aware Delta MERGE handles new rows, corrections, late arrivals and reruns. All 8 simulated scenarios passed.
+:::
+::: {.sp-card}
+[04]{.n}
+[Reconciled to the cent]{.t}
+
+Bronze, Silver and Gold all hold 2,595,732 lines and $8,057,463.08 in sales. 43 Gold checks must pass before a run completes.
+:::
+:::
+
+## The Problem
+
+[The Complete Journey](https://www.dunnhumby.com/source-files/) from dunnhumby covers two years of grocery purchases by 2,500 households: 276K baskets of 92K products, plus promotion, coupon and demographic data.
+
+The business wants three views:
+
+- **Business performance:** sales and shopping trends over time
+- **Growth opportunities:** what is driving sales growth
+- **Customer retention:** which households are at risk
+
+The data makes this harder than it looks:
+
+- **No calendar dates.** Only relative day and week numbers (weeks 1–102) are available.
+- **Staggered enrollment.** Households joined during weeks 1–20, so a naive "year 1 vs. year 2" comparison overstates growth.
+- **Partial demographics.** Only 801 of the 2,500 households (32%) have demographic data.
+
+A dashboard is only as trustworthy as the pipeline behind it, so most of the work went into making the numbers reproducible, auditable and safe to reload.
+
+## My Role
+
+This was a two-person project with Ben Hsu. **I built the data pipeline and its quality layer:**
+
+- Environment setup: Unity Catalog, Bronze / Silver / Gold / QA schemas, landing volume
+- Bronze ingestion of the source files with tracking metadata
+- Data profiling: the 18 findings and 48 cleaning rules
+- Silver cleaning, quarantine tables and cleaning audits
+- Incremental test suite and the production version-aware MERGE
+
+Ben built the Gold layer, the dashboard and the Genie space, and each of us reviewed the other's work. We did the EDA, insights and presentation together.
+
+## Architecture
+
+![Medallion pipeline: raw files → Bronze → Silver → Gold → Dashboard, with QA and audit tables alongside](images/architecture.png){fig-alt="Diagram of the medallion pipeline from raw CSV files through Bronze, Silver and Gold layers to a Databricks AI/BI dashboard, with QA audit tables and the notebook run order"}
+
+::: {.sp-pipeline}
+::: {.sp-step}
+**Bronze · raw**
+Every business field stored as STRING, plus source file, ingestion time and batch ID
+:::
+::: {.sp-step}
+**Silver · clean**
+Cast types, trim and standardize, deduplicate, flag exceptions, MERGE on business keys
+:::
+::: {.sp-step}
+**Gold · model**
+2 reference, 3 dimension and 3 fact tables, plus 7 reporting marts with shared KPI definitions
+:::
+::: {.sp-step}
+**Dashboard**
+3 pages on a live SQL warehouse, with Genie for natural-language questions
+:::
+:::
+
+Notebooks run in a fixed, documented order on serverless compute: setup → Bronze → profiling → Silver → incremental tests → production MERGE → Gold → AI labels.
+
+## Data Quality & Cleaning
+
+![](images/data_quality.png){fig-alt="Slide summarizing 18 data quality findings and 48 cleaning rules across standardization, missing information and unusual transactions"}
+
+Profiling covered missing values, key uniqueness, data types, numeric distributions, financial precision, referential integrity and business-rule violations. It produced **18 findings**, which became **48 documented cleaning rules**.
+
+| Finding | Rows | How it's handled |
+|---|---:|---|
+| Missing product size | 30,607 | Keep as NULL |
+| Missing product category | 15 | Label `UNKNOWN` |
+| Households without demographics | 1,699 | Keep every household; demographics joined with a LEFT JOIN |
+| Fuel & miscellaneous department lines | 28,109 | Flag; excluded from the revenue KPI |
+| Extremely large quantities | 23,101 | Flag |
+| Zero quantity *and* zero sales | 14,428 | Flag; skipped in purchase-activity metrics |
+| Quantity but no sales value | 4,451 | Flag |
+| Positive discount values | 10 | Flag as adjustments; not assumed to be errors |
+
+Three principles guided every rule:
+
+::: {.sp-cards}
+::: {.sp-card}
+[PRESERVE]{.n}
+[Keep the original values]{.t}
+
+Bronze is never edited, and Silver keeps every business value. 100% of records are retained.
+:::
+::: {.sp-card}
+[FLAG]{.n}
+[Mark issues, don't drop them]{.t}
+
+Unusual rows carry flags, so each KPI can decide whether to include them, consistently and transparently.
+:::
+::: {.sp-card}
+[QUARANTINE]{.n}
+[Reject with a reason]{.t}
+
+Rows that fail validation go to a quarantine table with the reason (invalid, duplicate, conflict), never into a silent drop.
+:::
+::: {.sp-card}
+[RESULT]{.n}
+[Clean on the first pass]{.t}
+
+0 type-conversion failures, 0 duplicate business keys, and all four financial measures reconciled exactly between Bronze and Silver.
+:::
+:::
+
+## Defining Reliable Metrics
+
+![](images/metrics.png){fig-alt="Slide showing KPI business rules and the split of total recorded sales into merchandise revenue and excluded amounts"}
+
+The pipeline stores every transaction, and **business rules apply at the KPI level, not the storage level**:
+
+- **Revenue:** excludes fuel, gift cards, coupons and deposits, which aren't grocery sales. That turns $8,057,463.08 of recorded sales into **$7,379,437.07 of merchandise revenue**; the other $678,026.01 (8.4%) stays in the database.
+- **Product metrics:** count only rows tied to a valid product.
+- **Purchase activity:** skip rows where quantity and sales are both zero.
+- **Year-over-year:** compare matching seasonal windows only, so the enrollment ramp in weeks 1–20 doesn't inflate growth.
+- **Days of the week:** shown as Day 1–7. The data has no dates, so weekday names are never guessed.
+
+::: {.sp-insight}
+**Excluded from a KPI ≠ deleted from the database.** Because the full history is preserved, a metric definition can change later without re-ingesting anything.
+:::
+
+## Incremental Processing with MERGE
+
+![](images/merge.png){fig-alt="MERGE decision flow and results of eight incremental test scenarios"}
+
+Real data doesn't arrive once. New baskets show up, old ones get corrected, and some records arrive late or out of order. Rather than reload 2.6M rows each time, the Silver layer uses a **version-aware Delta MERGE** keyed on basket ID + product ID:
+
+1. Invalid record → **quarantine**
+2. Key doesn't exist yet → **insert**
+3. Key exists and the incoming version is newer → **update**
+4. Key exists and the incoming version is older or the same → **ignore**
+
+The pipeline tracks **event time, arrival time, batch ID and record version** separately, which makes late and out-of-order data safe to handle.
+
+I tested it in an isolated QA environment with 7 simulated batches built from historical transactions, plus a replay:
+
+| Scenario | Result |
+|---|---|
+| Initial load | 1,357 inserted |
+| Replay the same batch (idempotency) | 0 changes |
+| New records | 3,675 inserted |
+| Corrections to existing records | 10 updated |
+| Late-arriving records | 524 inserted |
+| Older versions arriving after newer ones | 10 ignored |
+| Invalid record | 1 quarantined |
+| Corrected version of the invalid record | 1 reprocessed |
+
+**8/8 passed.** The same logic then went into production: 2,595,732 real transactions, 0 duplicate keys, a $0.00 sales difference, and 0 changes on rerun.
+
+## Quality Assurance
+
+::: {.sp-stats .sp-qa}
+::: {.sp-stat}
+[6/6]{.v}
+[Silver tables passed: retention, unique keys, financial totals, formats]{.l}
+:::
+::: {.sp-stat}
+[8/8]{.v}
+[incremental scenarios passed: inserts, updates, late arrivals, reruns, recovery]{.l}
+:::
+::: {.sp-stat}
+[43/43]{.v}
+[Gold checks passed: 22 structural and 21 reference checks]{.l}
+:::
+:::
+
+Every check writes its outcome to a QA table: run tests → compare results → record outcomes → flag failures. Critical Gold checks have to pass before a run can complete, so the dashboard never reads data that failed reconciliation.
+
+## Gold Layer & Data Model
+
+![](images/gold_model.png){fig-alt="Star schema with product, household and week dimensions, three fact tables at different grains, and seven reporting marts"}
+
+The Gold layer is a star schema with facts at three grains: **sales line** (basket × product, 2.6M rows), **basket** (276,484) and **household-week** (121,103). On top of it, **7 pre-aggregated reporting marts** (weekly KPIs, day × hour, household segments, growth drivers, category, product and promotion exposure) each sit at the grain of the question they answer. KPIs are defined once and shared across dashboard pages.
+
+## Dashboard
+
+The Gold marts feed a three-page **Databricks AI/BI dashboard** on a live SQL warehouse, so its numbers always match the latest pipeline run:
+
+1. **Business Performance:** sales and shopping trends
+2. **Growth Opportunities:** drivers of sales growth, with net price per unit shown next to trips and basket value to separate real growth from inflation
+3. **Customer Retention:** households at risk
+
+A **Genie** space lets users ask questions in plain English, and `ai_query` labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable.
+
+## Limitations
+
+- Record versions and arrival order were **simulated** from the static historical dataset. There was no real update feed.
+- The production incremental MERGE covers the transactions table only.
+- With no calendar dates, seasonality can only be compared across matching week windows.
+- Demographic analyses cover only the 32% of households with demographic data.
+
+## Tools
+
+Databricks (Unity Catalog, Delta Lake, serverless notebooks, SQL warehouse, AI/BI dashboards, Genie, `ai_query`) · SQL · Python
+
+*Team project for MGTA 457 Business Intelligence Systems at UC San Diego (Rady School of Management), with Ben Hsu. Diagrams are from our final presentation.*

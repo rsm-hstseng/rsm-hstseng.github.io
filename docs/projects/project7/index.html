@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Molly Tseng">
+<meta name="dcterms.date" content="2026-12-09">
+<meta name="description" content="Medallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey, feeding a three-page Databricks AI/BI dashboard.">
+
+<title>Retail BI Pipeline on Databricks – Molly Tseng</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="dunnhumby_style.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Molly Tseng</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resume.html"> 
+<span class="menu-text">Resume</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a Glance</a></li>
+  <li><a href="#the-problem" id="toc-the-problem" class="nav-link" data-scroll-target="#the-problem">The Problem</a></li>
+  <li><a href="#my-role" id="toc-my-role" class="nav-link" data-scroll-target="#my-role">My Role</a></li>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">Architecture</a></li>
+  <li><a href="#data-quality-cleaning" id="toc-data-quality-cleaning" class="nav-link" data-scroll-target="#data-quality-cleaning">Data Quality &amp; Cleaning</a></li>
+  <li><a href="#defining-reliable-metrics" id="toc-defining-reliable-metrics" class="nav-link" data-scroll-target="#defining-reliable-metrics">Defining Reliable Metrics</a></li>
+  <li><a href="#incremental-processing-with-merge" id="toc-incremental-processing-with-merge" class="nav-link" data-scroll-target="#incremental-processing-with-merge">Incremental Processing with MERGE</a></li>
+  <li><a href="#quality-assurance" id="toc-quality-assurance" class="nav-link" data-scroll-target="#quality-assurance">Quality Assurance</a></li>
+  <li><a href="#gold-layer-data-model" id="toc-gold-layer-data-model" class="nav-link" data-scroll-target="#gold-layer-data-model">Gold Layer &amp; Data Model</a></li>
+  <li><a href="#dashboard" id="toc-dashboard" class="nav-link" data-scroll-target="#dashboard">Dashboard</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">Tools</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Retail BI Pipeline on Databricks</h1>
+<p class="subtitle lead">A tested Bronze → Silver → Gold pipeline for 2.6M grocery transactions</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Data Engineering</div>
+    <div class="quarto-category">Business Intelligence</div>
+    <div class="quarto-category">Databricks</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Medallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey, feeding a three-page Databricks AI/BI dashboard.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Molly Tseng </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="sp-hero">
+<p><span class="sp-kicker">MGTA 457 · Business Intelligence Systems · Team of 2</span></p>
+<p><span class="sp-question">Is the business growing, where is the growth coming from, and which households should we grow or win back? Before a dashboard can answer that, the numbers behind it have to be right.</span></p>
+<div class="sp-stats">
+<div class="sp-stat">
+<p><span class="v">2.6M</span> <span class="l">transaction lines</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">2,500</span> <span class="l">households · 102 weeks</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">48</span> <span class="l">documented cleaning rules</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">57/57</span> <span class="l">automated checks passed</span></p>
+</div>
+</div>
+<div class="sp-tags">
+<p><span>Databricks</span> <span>Delta Lake</span> <span>Unity Catalog</span> <span>SQL</span> <span>Databricks AI/BI</span> <span>Genie</span></p>
+</div>
+</div>
+<section id="at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="at-a-glance">At a Glance</h2>
+<div class="sp-cards">
+<div class="sp-card">
+<p><span class="n">01</span> <span class="t">Medallion architecture</span></p>
+<p>Raw CSVs land untouched in Bronze, get typed and cleaned in Silver, and are modeled into a star schema and reporting marts in Gold.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">02</span> <span class="t">Flag, don’t delete</span></p>
+<p>18 data quality findings became 48 cleaning rules. Every row is kept: issues are flagged, and invalid rows are quarantined with a reason.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">03</span> <span class="t">Safe incremental loads</span></p>
+<p>A version-aware Delta MERGE handles new rows, corrections, late arrivals and reruns. All 8 simulated scenarios passed.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">04</span> <span class="t">Reconciled to the cent</span></p>
+<p>Bronze, Silver and Gold all hold 2,595,732 lines and $8,057,463.08 in sales. 43 Gold checks must pass before a run completes.</p>
+</div>
+</div>
+</section>
+<section id="the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem">The Problem</h2>
+<p><a href="https://www.dunnhumby.com/source-files/">The Complete Journey</a> from dunnhumby covers two years of grocery purchases by 2,500 households: 276K baskets of 92K products, plus promotion, coupon and demographic data.</p>
+<p>The business wants three views:</p>
+<ul>
+<li><strong>Business performance:</strong> sales and shopping trends over time</li>
+<li><strong>Growth opportunities:</strong> what is driving sales growth</li>
+<li><strong>Customer retention:</strong> which households are at risk</li>
+</ul>
+<p>The data makes this harder than it looks:</p>
+<ul>
+<li><strong>No calendar dates.</strong> Only relative day and week numbers (weeks 1–102) are available.</li>
+<li><strong>Staggered enrollment.</strong> Households joined during weeks 1–20, so a naive “year 1 vs.&nbsp;year 2” comparison overstates growth.</li>
+<li><strong>Partial demographics.</strong> Only 801 of the 2,500 households (32%) have demographic data.</li>
+</ul>
+<p>A dashboard is only as trustworthy as the pipeline behind it, so most of the work went into making the numbers reproducible, auditable and safe to reload.</p>
+</section>
+<section id="my-role" class="level2">
+<h2 class="anchored" data-anchor-id="my-role">My Role</h2>
+<p>This was a two-person project with Ben Hsu. <strong>I built the data pipeline and its quality layer:</strong></p>
+<ul>
+<li>Environment setup: Unity Catalog, Bronze / Silver / Gold / QA schemas, landing volume</li>
+<li>Bronze ingestion of the source files with tracking metadata</li>
+<li>Data profiling: the 18 findings and 48 cleaning rules</li>
+<li>Silver cleaning, quarantine tables and cleaning audits</li>
+<li>Incremental test suite and the production version-aware MERGE</li>
+</ul>
+<p>Ben built the Gold layer, the dashboard and the Genie space, and each of us reviewed the other’s work. We did the EDA, insights and presentation together.</p>
+</section>
+<section id="architecture" class="level2">
+<h2 class="anchored" data-anchor-id="architecture">Architecture</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/architecture.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Medallion pipeline: raw files → Bronze → Silver → Gold → Dashboard, with QA and audit tables alongside"><img src="images/architecture.png" class="img-fluid figure-img" alt="Diagram of the medallion pipeline from raw CSV files through Bronze, Silver and Gold layers to a Databricks AI/BI dashboard, with QA audit tables and the notebook run order"></a></p>
+<figcaption>Medallion pipeline: raw files → Bronze → Silver → Gold → Dashboard, with QA and audit tables alongside</figcaption>
+</figure>
+</div>
+<div class="sp-pipeline">
+<div class="sp-step">
+<p><strong>Bronze · raw</strong> Every business field stored as STRING, plus source file, ingestion time and batch ID</p>
+</div>
+<div class="sp-step">
+<p><strong>Silver · clean</strong> Cast types, trim and standardize, deduplicate, flag exceptions, MERGE on business keys</p>
+</div>
+<div class="sp-step">
+<p><strong>Gold · model</strong> 2 reference, 3 dimension and 3 fact tables, plus 7 reporting marts with shared KPI definitions</p>
+</div>
+<div class="sp-step">
+<p><strong>Dashboard</strong> 3 pages on a live SQL warehouse, with Genie for natural-language questions</p>
+</div>
+</div>
+<p>Notebooks run in a fixed, documented order on serverless compute: setup → Bronze → profiling → Silver → incremental tests → production MERGE → Gold → AI labels.</p>
+</section>
+<section id="data-quality-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality-cleaning">Data Quality &amp; Cleaning</h2>
+<p><a href="images/data_quality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/data_quality.png" class="img-fluid" alt="Slide summarizing 18 data quality findings and 48 cleaning rules across standardization, missing information and unusual transactions"></a></p>
+<p>Profiling covered missing values, key uniqueness, data types, numeric distributions, financial precision, referential integrity and business-rule violations. It produced <strong>18 findings</strong>, which became <strong>48 documented cleaning rules</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th style="text-align: right;">Rows</th>
+<th>How it’s handled</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Missing product size</td>
+<td style="text-align: right;">30,607</td>
+<td>Keep as NULL</td>
+</tr>
+<tr class="even">
+<td>Missing product category</td>
+<td style="text-align: right;">15</td>
+<td>Label <code>UNKNOWN</code></td>
+</tr>
+<tr class="odd">
+<td>Households without demographics</td>
+<td style="text-align: right;">1,699</td>
+<td>Keep every household; demographics joined with a LEFT JOIN</td>
+</tr>
+<tr class="even">
+<td>Fuel &amp; miscellaneous department lines</td>
+<td style="text-align: right;">28,109</td>
+<td>Flag; excluded from the revenue KPI</td>
+</tr>
+<tr class="odd">
+<td>Extremely large quantities</td>
+<td style="text-align: right;">23,101</td>
+<td>Flag</td>
+</tr>
+<tr class="even">
+<td>Zero quantity <em>and</em> zero sales</td>
+<td style="text-align: right;">14,428</td>
+<td>Flag; skipped in purchase-activity metrics</td>
+</tr>
+<tr class="odd">
+<td>Quantity but no sales value</td>
+<td style="text-align: right;">4,451</td>
+<td>Flag</td>
+</tr>
+<tr class="even">
+<td>Positive discount values</td>
+<td style="text-align: right;">10</td>
+<td>Flag as adjustments; not assumed to be errors</td>
+</tr>
+</tbody>
+</table>
+<p>Three principles guided every rule:</p>
+<div class="sp-cards">
+<div class="sp-card">
+<p><span class="n">PRESERVE</span> <span class="t">Keep the original values</span></p>
+<p>Bronze is never edited, and Silver keeps every business value. 100% of records are retained.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">FLAG</span> <span class="t">Mark issues, don’t drop them</span></p>
+<p>Unusual rows carry flags, so each KPI can decide whether to include them, consistently and transparently.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">QUARANTINE</span> <span class="t">Reject with a reason</span></p>
+<p>Rows that fail validation go to a quarantine table with the reason (invalid, duplicate, conflict), never into a silent drop.</p>
+</div>
+<div class="sp-card">
+<p><span class="n">RESULT</span> <span class="t">Clean on the first pass</span></p>
+<p>0 type-conversion failures, 0 duplicate business keys, and all four financial measures reconciled exactly between Bronze and Silver.</p>
+</div>
+</div>
+</section>
+<section id="defining-reliable-metrics" class="level2">
+<h2 class="anchored" data-anchor-id="defining-reliable-metrics">Defining Reliable Metrics</h2>
+<p><a href="images/metrics.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/metrics.png" class="img-fluid" alt="Slide showing KPI business rules and the split of total recorded sales into merchandise revenue and excluded amounts"></a></p>
+<p>The pipeline stores every transaction, and <strong>business rules apply at the KPI level, not the storage level</strong>:</p>
+<ul>
+<li><strong>Revenue:</strong> excludes fuel, gift cards, coupons and deposits, which aren’t grocery sales. That turns $8,057,463.08 of recorded sales into <strong>$7,379,437.07 of merchandise revenue</strong>; the other $678,026.01 (8.4%) stays in the database.</li>
+<li><strong>Product metrics:</strong> count only rows tied to a valid product.</li>
+<li><strong>Purchase activity:</strong> skip rows where quantity and sales are both zero.</li>
+<li><strong>Year-over-year:</strong> compare matching seasonal windows only, so the enrollment ramp in weeks 1–20 doesn’t inflate growth.</li>
+<li><strong>Days of the week:</strong> shown as Day 1–7. The data has no dates, so weekday names are never guessed.</li>
+</ul>
+<div class="sp-insight">
+<p><strong>Excluded from a KPI ≠ deleted from the database.</strong> Because the full history is preserved, a metric definition can change later without re-ingesting anything.</p>
+</div>
+</section>
+<section id="incremental-processing-with-merge" class="level2">
+<h2 class="anchored" data-anchor-id="incremental-processing-with-merge">Incremental Processing with MERGE</h2>
+<p><a href="images/merge.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/merge.png" class="img-fluid" alt="MERGE decision flow and results of eight incremental test scenarios"></a></p>
+<p>Real data doesn’t arrive once. New baskets show up, old ones get corrected, and some records arrive late or out of order. Rather than reload 2.6M rows each time, the Silver layer uses a <strong>version-aware Delta MERGE</strong> keyed on basket ID + product ID:</p>
+<ol type="1">
+<li>Invalid record → <strong>quarantine</strong></li>
+<li>Key doesn’t exist yet → <strong>insert</strong></li>
+<li>Key exists and the incoming version is newer → <strong>update</strong></li>
+<li>Key exists and the incoming version is older or the same → <strong>ignore</strong></li>
+</ol>
+<p>The pipeline tracks <strong>event time, arrival time, batch ID and record version</strong> separately, which makes late and out-of-order data safe to handle.</p>
+<p>I tested it in an isolated QA environment with 7 simulated batches built from historical transactions, plus a replay:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initial load</td>
+<td>1,357 inserted</td>
+</tr>
+<tr class="even">
+<td>Replay the same batch (idempotency)</td>
+<td>0 changes</td>
+</tr>
+<tr class="odd">
+<td>New records</td>
+<td>3,675 inserted</td>
+</tr>
+<tr class="even">
+<td>Corrections to existing records</td>
+<td>10 updated</td>
+</tr>
+<tr class="odd">
+<td>Late-arriving records</td>
+<td>524 inserted</td>
+</tr>
+<tr class="even">
+<td>Older versions arriving after newer ones</td>
+<td>10 ignored</td>
+</tr>
+<tr class="odd">
+<td>Invalid record</td>
+<td>1 quarantined</td>
+</tr>
+<tr class="even">
+<td>Corrected version of the invalid record</td>
+<td>1 reprocessed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8/8 passed.</strong> The same logic then went into production: 2,595,732 real transactions, 0 duplicate keys, a $0.00 sales difference, and 0 changes on rerun.</p>
+</section>
+<section id="quality-assurance" class="level2">
+<h2 class="anchored" data-anchor-id="quality-assurance">Quality Assurance</h2>
+<div class="sp-stats sp-qa">
+<div class="sp-stat">
+<p><span class="v">6/6</span> <span class="l">Silver tables passed: retention, unique keys, financial totals, formats</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">8/8</span> <span class="l">incremental scenarios passed: inserts, updates, late arrivals, reruns, recovery</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">43/43</span> <span class="l">Gold checks passed: 22 structural and 21 reference checks</span></p>
+</div>
+</div>
+<p>Every check writes its outcome to a QA table: run tests → compare results → record outcomes → flag failures. Critical Gold checks have to pass before a run can complete, so the dashboard never reads data that failed reconciliation.</p>
+</section>
+<section id="gold-layer-data-model" class="level2">
+<h2 class="anchored" data-anchor-id="gold-layer-data-model">Gold Layer &amp; Data Model</h2>
+<p><a href="images/gold_model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/gold_model.png" class="img-fluid" alt="Star schema with product, household and week dimensions, three fact tables at different grains, and seven reporting marts"></a></p>
+<p>The Gold layer is a star schema with facts at three grains: <strong>sales line</strong> (basket × product, 2.6M rows), <strong>basket</strong> (276,484) and <strong>household-week</strong> (121,103). On top of it, <strong>7 pre-aggregated reporting marts</strong> (weekly KPIs, day × hour, household segments, growth drivers, category, product and promotion exposure) each sit at the grain of the question they answer. KPIs are defined once and shared across dashboard pages.</p>
+</section>
+<section id="dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="dashboard">Dashboard</h2>
+<p>The Gold marts feed a three-page <strong>Databricks AI/BI dashboard</strong> on a live SQL warehouse, so its numbers always match the latest pipeline run:</p>
+<ol type="1">
+<li><strong>Business Performance:</strong> sales and shopping trends</li>
+<li><strong>Growth Opportunities:</strong> drivers of sales growth, with net price per unit shown next to trips and basket value to separate real growth from inflation</li>
+<li><strong>Customer Retention:</strong> households at risk</li>
+</ol>
+<p>A <strong>Genie</strong> space lets users ask questions in plain English, and <code>ai_query</code> labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li>Record versions and arrival order were <strong>simulated</strong> from the static historical dataset. There was no real update feed.</li>
+<li>The production incremental MERGE covers the transactions table only.</li>
+<li>With no calendar dates, seasonality can only be compared across matching week windows.</li>
+<li>Demographic analyses cover only the 32% of households with demographic data.</li>
+</ul>
+</section>
+<section id="tools" class="level2">
+<h2 class="anchored" data-anchor-id="tools">Tools</h2>
+<p>Databricks (Unity Catalog, Delta Lake, serverless notebooks, SQL warehouse, AI/BI dashboards, Genie, <code>ai_query</code>) · SQL · Python</p>
+<p><em>Team project for MGTA 457 Business Intelligence Systems at UC San Diego (Rady School of Management), with Ben Hsu. Diagrams are from our final presentation.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
