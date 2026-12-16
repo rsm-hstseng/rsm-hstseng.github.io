@@ -4,7 +4,7 @@ subtitle: "A tested Bronze → Silver → Gold pipeline for 2.6M grocery transac
 author: "Molly Tseng"
 date: "2026-12-09"
 image: images/architecture.png
-description: "Medallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby's The Complete Journey, feeding a three-page Databricks AI/BI dashboard."
+description: "Medallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby's The Complete Journey, feeding a three-page Databricks AI/BI dashboard that traces 7% YoY revenue growth."
 categories: [Data Engineering, Business Intelligence, Databricks]
 css: dunnhumby_style.css
 lightbox: true
@@ -249,6 +249,10 @@ The Gold marts feed a three-page **Databricks AI/BI dashboard** on a live SQL wa
 3. **Customer Retention:** households at risk
 
 A **Genie** space lets users ask questions in plain English, and `ai_query` labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable.
+
+::: {.sp-insight}
+**Result:** comparing matching seasonal windows, merchandise revenue grew **7% year over year**. The dashboard breaks that growth down into its drivers and identifies targeted win-back opportunities across the 2,500 households.
+:::
 
 ## Limitations
 
