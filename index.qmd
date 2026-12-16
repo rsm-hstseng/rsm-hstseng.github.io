@@ -4,78 +4,147 @@ description: "Data analyst and BI-focused data scientist. MS Business Analytics,
 image: file/profile_image.jpeg
 body-classes: home
 toc: false
-page-layout: article
+page-layout: full
+resources:
+  - file/profile_image.jpeg
 ---
 
-::: {.home-hero}
-![](file/profile_image.jpeg){.home-photo fig-alt="Portrait of Molly Tseng"}
+```{=html}
+<section class="h-hero">
+  <div class="h-wrap h-hero-grid">
+    <div class="h-hero-text">
+      <span class="h-eyebrow">MS Business Analytics &nbsp;·&nbsp; UC San Diego</span>
+      <h1 class="h-name">Hsiang-Ling<br><em>(Molly)</em> Tseng</h1>
+      <p class="h-lede">Data analyst who builds the pipelines, dashboards and analyses teams can trust, from raw records to a clear recommendation.</p>
+      <div class="h-actions">
+        <a class="h-btn h-btn-gold" href="projects.html">View my work</a>
+        <a class="h-btn h-btn-ghost" href="resume.html">Resume</a>
+        <span class="h-socials">
+          <a href="https://github.com/rsm-hstseng" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/hsiang-ling%EF%BC%88molly%EF%BC%89-tseng-824390297/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:tsengmolly368@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </span>
+      </div>
+    </div>
+    <div class="h-portrait">
+      <img src="file/profile_image.jpeg" alt="Portrait of Molly Tseng">
+    </div>
+  </div>
+  <div class="h-wrap">
+    <dl class="h-facts">
+      <div><dt>Focus</dt><dd>Analytics &amp; BI</dd></div>
+      <div><dt>Core stack</dt><dd>SQL · Python · Databricks</dd></div>
+      <div><dt>Background</dt><dd>Accounting → Analytics</dd></div>
+      <div><dt>Graduating</dt><dd>December 2026</dd></div>
+    </dl>
+  </div>
+</section>
 
-::: {}
-[MS Business Analytics · UC San Diego]{.home-kicker}
-[Hsiang-Ling (Molly) Tseng]{.home-name}
-[I build the data pipelines, dashboards and analyses that teams can trust when they make decisions, from raw records to a clear recommendation.]{.home-tagline}
+<section class="h-section">
+  <div class="h-wrap h-about">
+    <div class="h-label"><span>01</span>About</div>
+    <div class="h-about-body">
+      <p class="h-pull">I care about numbers that reconcile: clean inputs, clear metric definitions, and checks that catch problems before a stakeholder does.</p>
+      <p>I'm finishing my MS in Business Analytics at UC San Diego's Rady School of Management, after an undergraduate degree in accounting. I've worked as a data analyst in marketing analytics and real estate, and my projects range from SQL and Databricks pipelines to fraud detection, uplift modeling and A/B testing.</p>
+      <p>What I enjoy most is turning a vague business question into a measurable one, and then into a decision.</p>
+    </div>
+  </div>
+</section>
 
-::: {.home-actions}
-[View projects](projects.qmd){.primary}
-[Resume](resume.qmd)
-[<i class="bi bi-github"></i> GitHub](https://github.com/rsm-hstseng)
-[<i class="bi bi-linkedin"></i> LinkedIn](https://www.linkedin.com/in/hsiang-ling%EF%BC%88molly%EF%BC%89-tseng-824390297/)
-[<i class="bi bi-envelope"></i> Email](mailto:tsengmolly368@gmail.com)
-:::
-:::
-:::
+<section class="h-section h-section-alt">
+  <div class="h-wrap">
+    <div class="h-head">
+      <div class="h-label"><span>02</span>Selected work</div>
+      <a class="h-more" href="projects.html">All projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="h-work">
+      <a class="h-card" href="projects/project7/index.html">
+        <div class="h-card-img"><img src="projects/project7/images/architecture.png" alt="Medallion pipeline diagram"></div>
+        <div class="h-card-body">
+          <span class="h-card-tag">Data Engineering · Databricks</span>
+          <h3>Retail BI Pipeline on Databricks</h3>
+          <p>A tested Bronze → Silver → Gold pipeline for 2.6M grocery transactions, tracing 7% YoY revenue growth.</p>
+          <span class="h-card-cta">Read case study <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+      <a class="h-card" href="projects/project6/index.html">
+        <div class="h-card-img"><img src="projects/project6/images/opportunity_top10.png" alt="Opportunity score chart"></div>
+        <div class="h-card-body">
+          <span class="h-card-tag">SQL · Business Intelligence</span>
+          <h3>Marketplace Growth Intelligence</h3>
+          <p>PostgreSQL models, growth decomposition and an explainable opportunity score on 96K Olist orders.</p>
+          <span class="h-card-cta">Read case study <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+      <a class="h-card" href="projects/project5/index.html">
+        <div class="h-card-img"><img src="projects/project5/images/gains_curve.png" alt="Fraud gains curve"></div>
+        <div class="h-card-body">
+          <span class="h-card-tag">Machine Learning · Python</span>
+          <h3>Credit Card Fraud Detection</h3>
+          <p>Velocity features and LightGBM on 98K transactions, with the cutoff chosen by net savings.</p>
+          <span class="h-card-cta">Read case study <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
-## About
+<section class="h-section">
+  <div class="h-wrap">
+    <div class="h-label"><span>03</span>Toolkit</div>
+    <div class="h-skills">
+      <div class="h-skill">
+        <i class="bi bi-database"></i>
+        <h4>Programming &amp; data</h4>
+        <p>Python · SQL · PostgreSQL · Snowflake · R · Git</p>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-diagram-3"></i>
+        <h4>Data engineering</h4>
+        <p>Databricks · Delta Lake · Spark · ETL pipelines · Dimensional modeling · AWS</p>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-bar-chart-line"></i>
+        <h4>Analytics &amp; BI</h4>
+        <p>Tableau · Power BI · Streamlit · Excel · Segmentation · Churn analysis</p>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-cpu"></i>
+        <h4>ML &amp; statistics</h4>
+        <p>scikit-learn · XGBoost · LightGBM · A/B testing · Causal inference · Uplift modeling</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-::: {.home-about}
-I'm finishing my **MS in Business Analytics at UC San Diego's Rady School of Management** (Dec 2026). My undergraduate degree is in **accounting**, so I care about numbers that reconcile: clean inputs, clear metric definitions, and checks that catch problems before a stakeholder does.
+<section class="h-section h-section-alt">
+  <div class="h-wrap">
+    <div class="h-label"><span>04</span>Experience</div>
+    <ol class="h-exp">
+      <li>
+        <span class="h-exp-date">Jun – Sep 2026</span>
+        <div><h4>Data Analyst Intern</h4><span class="h-exp-org">IDX Exchange</span>
+        <p>Automated a Python ETL pipeline over 400K+ property and mortgage records; built 10+ Tableau dashboards on regional housing trends.</p></div>
+      </li>
+      <li>
+        <span class="h-exp-date">Jul 2024 – Feb 2025</span>
+        <div><h4>Data Analyst</h4><span class="h-exp-org">Big Data Co., Ltd. · Taipei</span>
+        <p>Cleaned 500K+ social posts with SQL and Power Query (~50% less prep time); analyzed sentiment and share of voice across 12+ beauty brands.</p></div>
+      </li>
+      <li>
+        <span class="h-exp-date">Jun – Jul 2023</span>
+        <div><h4>Audit Intern</h4><span class="h-exp-org">KPMG · Taipei</span>
+        <p>Tax sampling, field audits and internal-control reviews.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-I've worked as a data analyst in marketing analytics and real estate, and my projects range from **SQL and Databricks pipelines** to **fraud detection, uplift modeling and A/B testing**. What I enjoy most is turning a vague business question into a measurable one and then into a decision.
-:::
-
-## Featured Projects
-
-::: {.home-projects}
-[![](projects/project7/images/architecture.png){fig-alt="Medallion pipeline diagram"}[Data Engineering · Databricks]{.hc-tag}[Retail BI Pipeline on Databricks]{.hc-title}[Bronze → Silver → Gold pipeline for 2.6M grocery transactions, with version-aware MERGE and 57 automated checks.]{.hc-desc}](projects/project7/index.qmd){.home-card}
-
-[![](projects/project6/images/opportunity_top10.png){fig-alt="Top 10 opportunity scores chart"}[SQL · Business Intelligence]{.hc-tag}[Marketplace Growth Intelligence]{.hc-title}[PostgreSQL models, growth decomposition and an explainable opportunity score on 96K Olist orders.]{.hc-desc}](projects/project6/index.qmd){.home-card}
-
-[![](projects/project5/images/gains_curve.png){fig-alt="Fraud gains curve"}[Machine Learning · Python]{.hc-tag}[Credit Card Fraud Detection]{.hc-title}[Velocity features and LightGBM on 98K transactions, with the cutoff chosen by net savings.]{.hc-desc}](projects/project5/index.qmd){.home-card}
-:::
-
-::: {.home-more}
-[See all projects →](projects.qmd)
-:::
-
-## Skills
-
-::: {.home-skills}
-[Programming & data]{.sk-label}
-[[Python]{} [SQL]{} [PostgreSQL]{} [Snowflake]{} [R]{} [Git]{}]{.sk-tags}
-
-[Data engineering]{.sk-label}
-[[Databricks]{} [Delta Lake]{} [Spark / PySpark]{} [ETL pipelines]{} [Dimensional modeling]{} [AWS]{}]{.sk-tags}
-
-[Analytics & BI]{.sk-label}
-[[Tableau]{} [Power BI]{} [Streamlit]{} [Excel]{} [Customer segmentation]{} [Churn analysis]{}]{.sk-tags}
-
-[ML & statistics]{.sk-label}
-[[scikit-learn]{} [XGBoost]{} [LightGBM]{} [A/B testing]{} [Causal inference]{} [Uplift modeling]{} [Anomaly detection]{}]{.sk-tags}
-:::
-
-## Experience
-
-::: {.home-exp}
-::: {.ex-item}
-[Data Analyst Intern · IDX Exchange]{.ex-role}
-[Jun – Sep 2026 · Python ETL and Tableau dashboards for real estate analytics]{.ex-meta}
-:::
-::: {.ex-item}
-[Data Analyst · Big Data Co., Ltd.]{.ex-role}
-[Jul 2024 – Feb 2025 · Taipei · Social media and brand analytics]{.ex-meta}
-:::
-::: {.ex-item}
-[Audit Intern · KPMG]{.ex-role}
-[Jun – Jul 2023 · Taipei]{.ex-meta}
-:::
-:::
+<section class="h-cta">
+  <div class="h-wrap">
+    <h2>Let's talk data.</h2>
+    <p>Open to data analyst and business intelligence roles.</p>
+    <a class="h-btn h-btn-gold" href="mailto:tsengmolly368@gmail.com"><i class="bi bi-envelope"></i>&nbsp; tsengmolly368@gmail.com</a>
+  </div>
+</section>
+```
