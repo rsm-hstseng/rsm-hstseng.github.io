@@ -4,6 +4,15 @@ project:
 
 website:
   title: "Molly Tseng"
+  page-footer:
+    left: "© 2026 Molly Tseng"
+    right:
+      - icon: github
+        href: https://github.com/rsm-hstseng
+      - icon: linkedin
+        href: https://www.linkedin.com/in/hsiang-ling%EF%BC%88molly%EF%BC%89-tseng-824390297/
+      - icon: envelope
+        href: mailto:hstseng@ucsd.edu
   navbar:
     left:
       - href: index.qmd

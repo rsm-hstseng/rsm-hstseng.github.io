@@ -1,1 +1,158 @@
-/* css styles */
+/* ==========================================================
+   Site-wide styles: shared look for every page
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  --site-ink: #14171a;
+  --site-ink2: #52514e;
+  --site-muted: #8a8780;
+  --site-line: #e6e5e0;
+  --site-surface: #fcfcfb;
+  --site-accent: #1f3a5f;
+  --site-accent-soft: #eef2f7;
+  --site-gold: #9a7414;
+}
+
+body {
+  font-family: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--site-ink);
+  background: #fff;
+}
+
+a { color: var(--site-accent); text-underline-offset: 2px; }
+a:hover { color: var(--site-gold); }
+
+h1, .title, .quarto-title .title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  background: rgba(255,255,255,.92) !important;
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--site-line);
+}
+.navbar .navbar-brand, .navbar .navbar-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700; font-size: 1.45rem; color: var(--site-ink) !important;
+}
+.navbar .nav-link { font-size: .92rem; color: var(--site-ink2) !important; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--site-ink) !important; }
+.navbar .nav-link.active { box-shadow: inset 0 -2px 0 var(--site-gold); }
+
+/* ---------- footer ---------- */
+.nav-footer { border-top: 1px solid var(--site-line); font-size: .82rem; color: var(--site-muted); }
+.nav-footer a { color: var(--site-ink2); }
+
+/* ---------- listing cards (Projects page) ---------- */
+.quarto-grid-item.card {
+  border: 1px solid var(--site-line); border-radius: 14px; overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.quarto-grid-item.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(20,23,26,.08); }
+.quarto-grid-item .card-title { font-weight: 600; }
+
+/* ==========================================================
+   Home page
+   ========================================================== */
+.home-hero {
+  display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: center;
+  padding: 2.5rem 0 2rem;
+}
+.home-hero img.home-photo {
+  width: 220px; height: 220px; object-fit: cover; border-radius: 50%;
+  border: 4px solid #fff; box-shadow: 0 0 0 1px var(--site-line), 0 12px 30px rgba(20,23,26,.12);
+}
+.home-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--site-gold); display: block;
+}
+.home-name {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+  font-size: 2.7rem; line-height: 1.05; margin: .35rem 0 .6rem; display: block;
+}
+.home-tagline { font-size: 1.12rem; line-height: 1.55; color: var(--site-ink2); margin: 0 0 1.2rem; display: block; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-actions p { display: contents; margin: 0; }
+.home-actions a {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .88rem; font-weight: 500; text-decoration: none;
+  padding: .45rem .95rem; border-radius: 99px; border: 1px solid var(--site-line); color: var(--site-ink);
+}
+.home-actions a:hover { border-color: var(--site-ink); color: var(--site-ink); }
+.home-actions a.primary { background: var(--site-accent); border-color: var(--site-accent); color: #fff; }
+.home-actions a.primary:hover { background: #142844; color: #fff; }
+
+.home main h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+  font-size: 1.9rem; margin: 2.8rem 0 1rem;
+  padding-bottom: .4rem; border-bottom: 1px solid var(--site-line);
+}
+.home #title-block-header { display: none; }
+
+/* about blurb */
+.home-about p { font-size: 1rem; line-height: 1.7; color: var(--site-ink2); }
+.home-about strong { color: var(--site-ink); font-weight: 600; }
+
+/* featured project cards */
+.home-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.home-projects p { display: contents; }
+.home-card {
+  display: flex; flex-direction: column; text-decoration: none !important; color: var(--site-ink) !important;
+  border: 1px solid var(--site-line); border-radius: 14px; overflow: hidden; background: var(--site-surface);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.home-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(20,23,26,.08); }
+.home-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--site-line); }
+.home-card .hc-tag, .home-card .hc-title, .home-card .hc-desc { padding: 0 1rem; }
+.home-card .hc-tag { padding-top: .9rem; }
+.home-card .hc-desc { padding-bottom: 1.1rem; }
+.home-card .hc-tag { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--site-gold); display: block; }
+.home-card .hc-title { font-weight: 600; font-size: 1rem; margin: .3rem 0 .35rem; display: block; line-height: 1.3; }
+.home-card .hc-desc { font-size: .85rem; color: var(--site-ink2); line-height: 1.5; display: block; }
+.home-more { margin-top: 1rem; font-size: .92rem; }
+
+/* skills */
+.home-skills p { display: grid; grid-template-columns: 170px 1fr; gap: 1.2rem; align-items: baseline; margin: 0 0 .8rem; }
+.home-skills .sk-label { font-weight: 600; font-size: .9rem; }
+.home-skills .sk-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.home-skills .sk-tags span {
+  font-size: .8rem; padding: .18rem .65rem; border-radius: 99px;
+  background: var(--site-accent-soft); color: var(--site-accent);
+}
+
+/* experience timeline */
+.home-exp { border-left: 2px solid var(--site-line); margin-left: .3rem; padding-left: 1.3rem; }
+.home-exp .ex-item { position: relative; margin-bottom: 1.1rem; }
+.home-exp .ex-item::before {
+  content: ""; position: absolute; left: calc(-1.3rem - 6px); top: .45rem;
+  width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--site-gold);
+}
+.home-exp p { margin: 0; }
+.home-exp .ex-role { font-weight: 600; display: block; }
+.home-exp .ex-meta { font-size: .82rem; color: var(--site-muted); display: block; }
+
+@media (max-width: 860px) {
+  .home-projects { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .home-hero { grid-template-columns: 1fr; gap: 1.2rem; text-align: center; padding-top: 1.5rem; }
+  .home-hero img.home-photo { width: 160px; height: 160px; margin: 0 auto; }
+  .home-name { font-size: 2.4rem; }
+  .home-actions { justify-content: center; }
+  .home-projects { grid-template-columns: 1fr; }
+  .home-skills p { grid-template-columns: 1fr; gap: .35rem; margin-bottom: 1rem; }
+}
+
+/* keep grid children from forcing horizontal overflow on small screens */
+.home-hero > *, .home-projects > *, .home-card { min-width: 0; }
+.home-card img { max-width: 100%; }
+@media (max-width: 640px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .home-projects { grid-template-columns: minmax(0, 1fr); }
+  .home-kicker { font-size: .64rem; letter-spacing: .1em; }
+  .home-name { font-size: 2.1rem; }
+}

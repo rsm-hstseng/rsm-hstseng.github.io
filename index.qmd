@@ -1,19 +1,81 @@
 ---
-title: "Molly Tseng"
+pagetitle: "Molly Tseng · Data Analytics Portfolio"
+description: "Data analyst and BI-focused data scientist. MS Business Analytics, UC San Diego."
 image: file/profile_image.jpeg
-about:
-  template: jolla
-  links:
-    - icon: envelope
-      href: mailto:hstseng@ucsd.edu
-    - icon: linkedin
-      href: https://www.linkedin.com/in/hsiang-ling%EF%BC%88molly%EF%BC%89-tseng-824390297/
+body-classes: home
+toc: false
+page-layout: article
 ---
-#### About Me
 
-I am a MS student in Business Analytics at the University of California, San Diego (UCSD).
-I have experience in Python and data analysis, and I enjoy exploring datasets and turning data into insights.
+::: {.home-hero}
+![](file/profile_image.jpeg){.home-photo fig-alt="Portrait of Molly Tseng"}
 
+::: {}
+[MS Business Analytics · UC San Diego]{.home-kicker}
+[Hsiang-Ling (Molly) Tseng]{.home-name}
+[I build the data pipelines, dashboards and analyses that teams can trust when they make decisions, from raw records to a clear recommendation.]{.home-tagline}
 
+::: {.home-actions}
+[View projects](projects.qmd){.primary}
+[Resume](resume.qmd)
+[<i class="bi bi-github"></i> GitHub](https://github.com/rsm-hstseng)
+[<i class="bi bi-linkedin"></i> LinkedIn](https://www.linkedin.com/in/hsiang-ling%EF%BC%88molly%EF%BC%89-tseng-824390297/)
+[<i class="bi bi-envelope"></i> Email](mailto:hstseng@ucsd.edu)
+:::
+:::
+:::
 
-<!-- To learn more about Quarto websites visit <https://quarto.org/docs/websites>. -->
+## About
+
+::: {.home-about}
+I'm finishing my **MS in Business Analytics at UC San Diego's Rady School of Management** (Dec 2026). My undergraduate degree is in **accounting**, so I care about numbers that reconcile: clean inputs, clear metric definitions, and checks that catch problems before a stakeholder does.
+
+I've worked as a data analyst in marketing analytics and real estate, and my projects range from **SQL and Databricks pipelines** to **fraud detection, uplift modeling and A/B testing**. What I enjoy most is turning a vague business question into a measurable one and then into a decision.
+:::
+
+## Featured Projects
+
+::: {.home-projects}
+[![](projects/project7/images/architecture.png){fig-alt="Medallion pipeline diagram"}[Data Engineering · Databricks]{.hc-tag}[Retail BI Pipeline on Databricks]{.hc-title}[Bronze → Silver → Gold pipeline for 2.6M grocery transactions, with version-aware MERGE and 57 automated checks.]{.hc-desc}](projects/project7/index.qmd){.home-card}
+
+[![](projects/project6/images/opportunity_top10.png){fig-alt="Top 10 opportunity scores chart"}[SQL · Business Intelligence]{.hc-tag}[Marketplace Growth Intelligence]{.hc-title}[PostgreSQL models, growth decomposition and an explainable opportunity score on 96K Olist orders.]{.hc-desc}](projects/project6/index.qmd){.home-card}
+
+[![](projects/project5/images/gains_curve.png){fig-alt="Fraud gains curve"}[Machine Learning · Python]{.hc-tag}[Credit Card Fraud Detection]{.hc-title}[Velocity features and LightGBM on 98K transactions, with the cutoff chosen by net savings.]{.hc-desc}](projects/project5/index.qmd){.home-card}
+:::
+
+::: {.home-more}
+[See all projects →](projects.qmd)
+:::
+
+## Skills
+
+::: {.home-skills}
+[Programming & data]{.sk-label}
+[[Python]{} [SQL]{} [PostgreSQL]{} [Snowflake]{} [R]{} [Git]{}]{.sk-tags}
+
+[Data engineering]{.sk-label}
+[[Databricks]{} [Delta Lake]{} [Spark / PySpark]{} [ETL pipelines]{} [Dimensional modeling]{} [AWS]{}]{.sk-tags}
+
+[Analytics & BI]{.sk-label}
+[[Tableau]{} [Power BI]{} [Streamlit]{} [Excel]{} [Customer segmentation]{} [Churn analysis]{}]{.sk-tags}
+
+[ML & statistics]{.sk-label}
+[[scikit-learn]{} [XGBoost]{} [LightGBM]{} [A/B testing]{} [Causal inference]{} [Uplift modeling]{} [Anomaly detection]{}]{.sk-tags}
+:::
+
+## Experience
+
+::: {.home-exp}
+::: {.ex-item}
+[Data Analyst Intern · IDX Exchange]{.ex-role}
+[Jun – Sep 2026 · Python ETL and Tableau dashboards for real estate analytics]{.ex-meta}
+:::
+::: {.ex-item}
+[Data Analyst · Big Data Co., Ltd.]{.ex-role}
+[Jul 2024 – Feb 2025 · Taipei · Social media and brand analytics]{.ex-meta}
+:::
+::: {.ex-item}
+[Audit Intern · KPMG]{.ex-role}
+[Jun – Jul 2023 · Taipei]{.ex-meta}
+:::
+:::
