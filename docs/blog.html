@@ -82,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
     };
@@ -135,7 +135,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -179,21 +179,14 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#blog" id="toc-blog" class="nav-link active" data-scroll-target="#blog">Blog</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Blog</h1>
+<p class="subtitle lead">Write-ups on experimentation, econometrics and applied modeling.</p>
 </div>
 
 
@@ -210,14 +203,9 @@ window.Quarto = {
 </header>
 
 
-<section id="blog" class="level2">
-<h2 class="anchored" data-anchor-id="blog">Blog</h2>
-<p>This page collects my course blog posts and project write-ups.</p>
-<p>The posts below document my work in data analysis, experimentation, and applied modeling.</p>
 
 
 
-</section>
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
@@ -242,9 +230,6 @@ MaxDiff (also known as Best-Worst Scaling) is a survey methodology designed to m
 <a href="./posts/hw4/index.html" class="no-external">
 <div class="listing-date">
 May 28, 2026
-</div>
-<div class="listing-author">
-Molly Tseng
 </div>
 </a>
 </div>
@@ -271,9 +256,6 @@ Blueprinty is a small software company that helps engineering firms create bluep
 <div class="listing-date">
 May 17, 2026
 </div>
-<div class="listing-author">
-Molly Tseng
-</div>
 </a>
 </div>
 </div>
@@ -299,9 +281,6 @@ This paper studies an important question in education:
 <div class="listing-date">
 Apr 21, 2026
 </div>
-<div class="listing-author">
-Molly Tseng
-</div>
 </a>
 </div>
 </div>
@@ -326,9 +305,6 @@ When running a website, even small changes in word can make a big difference in 
 <a href="./posts/hw1-ab-testing/index.html" class="no-external">
 <div class="listing-date">
 Apr 14, 2026
-</div>
-<div class="listing-author">
-Molly Tseng
 </div>
 </a>
 </div>

@@ -2,5 +2,7 @@
 title: "Explore Taiwan 🇹🇼"
 image: images/taiwan_collage.jpg
 author: "Molly Tseng"
+description: "A visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region."
+categories: [Quarto, Slides]
 ---
 <meta http-equiv="refresh" content="0; url=slides.html" />

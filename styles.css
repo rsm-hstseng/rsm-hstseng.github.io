@@ -265,3 +265,160 @@ h1, .title, .quarto-title .title { font-family: var(--serif); font-weight: 700; 
 .home #quarto-content > main.content > section,
 .home #quarto-content > main.content > .h-hero { width: 100%; }
 .home #quarto-margin-sidebar, .home #quarto-sidebar { display: none !important; }
+
+/* ==========================================================
+   INNER PAGES — shared page header band + content styling
+   (applies to Projects, Blog, Resume, every project & post)
+   ========================================================== */
+body:not(.home) #quarto-content { padding-top: 0 !important; }
+body:not(.home) main.content { margin-top: 0 !important; padding-top: 0 !important; }
+
+/* full-bleed navy band behind the title block */
+#title-block-header {
+  position: relative; isolation: isolate;
+  padding: 3.6rem 0 2.8rem !important; margin: 0 0 3rem !important;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+  color: #fff; border: 0 !important;
+}
+#title-block-header::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -100vmax; right: -100vmax; z-index: -1;
+  background:
+    radial-gradient(700px 360px at 70% 0%, rgba(184,146,74,.20), transparent 65%),
+    radial-gradient(600px 400px at 30% 120%, rgba(60,94,140,.35), transparent 65%),
+    repeating-linear-gradient(rgba(255,255,255,.035) 0 1px, transparent 1px 44px);
+}
+#title-block-header .quarto-title::before {
+  content: ""; display: block; width: 46px; height: 2px; background: var(--gold); margin-bottom: 1.4rem;
+}
+#title-block-header h1.title {
+  font-family: var(--serif) !important; color: #fff !important; font-weight: 600 !important;
+  font-size: clamp(2.3rem, 4.6vw, 3.5rem) !important; line-height: 1.06 !important;
+  letter-spacing: -.01em; margin: 0 0 .9rem !important; border: 0 !important;
+}
+#title-block-header .subtitle, #title-block-header p.subtitle.lead {
+  font-family: var(--sans); font-weight: 300; font-size: 1.15rem; line-height: 1.55;
+  color: rgba(255,255,255,.75) !important; margin: 0 0 1.2rem; max-width: 44rem;
+}
+#title-block-header .description, #title-block-header .description p {
+  color: rgba(255,255,255,.68) !important; font-size: .98rem; line-height: 1.7; max-width: 44rem;
+}
+#title-block-header .quarto-categories { margin: 0 0 1.1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+#title-block-header .quarto-category {
+  font-family: var(--mono); font-size: .62rem !important; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-2) !important; background: transparent !important;
+  border: 1px solid rgba(217,187,127,.45) !important; border-radius: 2px !important; padding: .3rem .6rem !important;
+  opacity: 1 !important;
+}
+#title-block-header .quarto-title-meta {
+  margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.12);
+}
+#title-block-header .quarto-title-meta-heading {
+  font-family: var(--mono); font-size: .62rem !important; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold-2) !important; opacity: 1 !important;
+}
+#title-block-header .quarto-title-meta-contents, #title-block-header .quarto-title-meta-contents p,
+#title-block-header .quarto-title-meta-contents a { color: rgba(255,255,255,.88) !important; font-size: .92rem; }
+
+/* ---------- body typography ---------- */
+body:not(.home) main.content h2 {
+  font-family: var(--serif) !important; font-weight: 700 !important; color: var(--ink);
+  font-size: 2.05rem !important; line-height: 1.15; letter-spacing: -.005em;
+  margin-top: 3.2rem !important; padding-bottom: .5rem; border-bottom: 1px solid var(--line) !important;
+}
+body:not(.home) main.content h3 { font-weight: 600; color: var(--ink); margin-top: 2rem; }
+body:not(.home) main.content > p, body:not(.home) main.content section > p,
+body:not(.home) main.content li { line-height: 1.78; color: #262b36; }
+main.content blockquote { border-left: 2px solid var(--gold); color: var(--ink-2); font-style: italic; }
+
+/* figures, code, tables sit on white cards over the ivory paper */
+main.content .quarto-figure img, main.content .cell-output-display img, main.content figure img {
+  background: #fff; border: 1px solid var(--line) !important; border-radius: 10px !important;
+}
+main.content div.sourceCode, main.content pre.sourceCode {
+  background: var(--card) !important; border: 1px solid var(--line); border-radius: 10px;
+}
+main.content .cell-output pre { background: transparent; }
+main.content table { background: var(--card); }
+main.content table th { font-weight: 600; border-bottom: 2px solid var(--ink) !important; }
+.callout { border-radius: 10px !important; background: var(--card); }
+
+/* ---------- table of contents as a floating card ---------- */
+#quarto-margin-sidebar { padding-top: 1.2rem !important; }
+nav#TOC, nav[role="doc-toc"] {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.1rem 1.2rem 1rem; box-shadow: 0 14px 34px rgba(14,26,43,.10);
+}
+#toc-title {
+  font-family: var(--mono); font-size: .62rem !important; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold) !important; margin-bottom: .6rem !important; font-weight: 400 !important;
+}
+nav[role="doc-toc"] ul { border-left: 1px solid var(--line) !important; }
+nav[role="doc-toc"] ul li a { color: var(--ink-2) !important; font-size: .8rem; line-height: 1.35; }
+nav[role="doc-toc"] ul li a:hover { color: var(--ink) !important; }
+nav[role="doc-toc"] ul li a.active { color: var(--ink) !important; font-weight: 500; border-left-color: var(--gold) !important; }
+
+/* ---------- Projects grid ---------- */
+.quarto-listing-container-grid { margin-top: .5rem; }
+.quarto-grid-item.card { border-radius: 8px !important; }
+.quarto-grid-item .card-img-top { background: #fff; border-bottom: 1px solid var(--line); }
+.quarto-grid-item .card-body { padding: 1.4rem 1.4rem 1.2rem; }
+.quarto-grid-item .card-title { margin-bottom: .55rem; }
+.quarto-grid-item .listing-categories { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .2rem; }
+.quarto-grid-item .listing-category, .quarto-post .listing-category {
+  font-family: var(--mono); font-size: .58rem !important; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold) !important; background: transparent !important;
+  border: 1px solid rgba(184,146,74,.45) !important; border-radius: 2px !important; padding: .22rem .5rem !important;
+}
+.quarto-grid-item .card-footer { background: transparent; border-top: 1px solid var(--line); padding: .8rem 1.4rem; }
+.quarto-grid-item .listing-date { font-family: var(--mono); }
+
+/* ---------- Blog list ---------- */
+.quarto-listing-default .quarto-post {
+  background: var(--card); border: 1px solid var(--line) !important; border-radius: 8px;
+  padding: 1.7rem 1.8rem !important; margin-bottom: 1.3rem !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.quarto-listing-default .quarto-post:hover { transform: translateY(-3px); border-color: var(--gold-2) !important; box-shadow: 0 18px 40px rgba(14,26,43,.09); }
+.quarto-post .listing-title { font-family: var(--serif); font-weight: 700; font-size: 1.65rem; line-height: 1.15; color: var(--ink); }
+.quarto-post .listing-subtitle { color: var(--gold) !important; font-size: .92rem; font-weight: 500; margin: .35rem 0 .6rem; }
+.quarto-post .listing-description { color: var(--ink-2); font-size: .92rem; line-height: 1.7; }
+.quarto-post .metadata .listing-date {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.quarto-post .thumbnail img, .quarto-post .thumbnail-image {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px; object-fit: contain;
+}
+
+/* ---------- Resume page ---------- */
+.r-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 0 1.6rem; }
+.h-btn-navy { background: var(--navy); color: #fff !important; border: 1px solid var(--navy); }
+.h-btn-navy:hover { background: var(--gold); border-color: var(--gold); color: var(--navy) !important; }
+.h-btn-outline { color: var(--ink) !important; border: 1px solid var(--ink); }
+.h-btn-outline:hover { background: var(--ink); color: #fff !important; }
+.r-frame {
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .6rem;
+  box-shadow: 0 24px 60px rgba(14,26,43,.12);
+}
+.r-frame iframe { display: block; width: 100%; height: 1150px; border: 0; border-radius: 4px; background: #fff; }
+
+@media (max-width: 640px) {
+  #title-block-header { padding: 2.4rem 0 2rem !important; }
+  .quarto-listing-default .quarto-post { padding: 1.2rem !important; }
+  .r-frame iframe { height: 620px; }
+}
+
+/* TOC: always show the top level, even before a section is scrolled into view */
+nav[role="doc-toc"] > ul.collapse { display: block !important; height: auto !important; visibility: visible !important; }
+
+/* Projects grid: inline category pills, gentler crop */
+.quarto-grid-item .listing-categories { display: block !important; }
+.quarto-grid-item .listing-category { display: inline-block !important; margin: 0 .25rem .35rem 0; }
+.quarto-grid-item img.thumbnail-image, .quarto-grid-item .card-img-top img { object-fit: cover; object-position: center top; }
+#TOC a.nav-link.active, nav[role="doc-toc"] a.nav-link.active { color: var(--gold) !important; }
+.quarto-grid-item .card-text { line-height: 1.65; }
+/* listing pages have no author/date: drop the empty meta row */
+#title-block-header .quarto-title-meta:not(:has(*)) { display: none !important; }
+#title-block-header:not(:has(.quarto-title-meta *)) { padding-bottom: 3.2rem !important; }
+#title-block-header .quarto-title p.subtitle:last-child { margin-bottom: 0; }

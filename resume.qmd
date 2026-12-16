@@ -1,5 +1,17 @@
 ---
-title: "My Resume"
+title: "Resume"
+subtitle: "Data analyst · MS Business Analytics, UC San Diego (Dec 2026)"
+toc: false
+resources:
+  - file/Molly_dads_side_newest_revise1.pdf
 ---
 
-{{< pdf file/Molly_dads_side_newest_revise1.pdf width=100% height=800 >}}
+```{=html}
+<div class="r-actions">
+  <a class="h-btn h-btn-navy" href="file/Molly_dads_side_newest_revise1.pdf" download><i class="bi bi-download"></i>&nbsp; Download PDF</a>
+  <a class="h-btn h-btn-outline" href="file/Molly_dads_side_newest_revise1.pdf" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>&nbsp; Open in new tab</a>
+</div>
+<div class="r-frame">
+  <iframe src="file/Molly_dads_side_newest_revise1.pdf#view=FitH&toolbar=0" title="Molly Tseng resume"></iframe>
+</div>
+```

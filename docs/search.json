@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "This page collects my course blog posts and project write-ups.\nThe posts below document my work in data analysis, experimentation, and applied modeling."
+    "text": "MaxDiff Analysis of MSBA Class Preferences\n\n\nCounts, MLE, and Bayesian estimation of the MNL model\n\n\n\n\n\n\n\n\nMay 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nPoisson Regression and Maximum Likelihood Estimation\n\n\nA Case Study of Blueprinty’s Software and Patent Awards\n\n\n\n\n\n\n\n\nMay 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nReplication of Angrist and Lavy (1999)\n\n\nUsing maimonides’ rule to estimate the effect of class size on scholastic achievement\n\n\n\n\n\n\n\n\nApr 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nA/B Testing a Call to Action\n\n\nSimulating Key Ideas from Classical Frequentist Statistics\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#blog",
@@ -513,9 +513,9 @@
   {
     "objectID": "resume.html",
     "href": "resume.html",
-    "title": "My Resume",
+    "title": "Resume",
     "section": "",
-    "text": "Download PDF file."
+    "text": "Download PDF\n    Open in new tab"
   },
   {
     "objectID": "posts/hw4/index.html#introduction-1",
@@ -856,9 +856,9 @@
   {
     "objectID": "projects.html",
     "href": "projects.html",
-    "title": "My Projects",
+    "title": "Projects",
     "section": "",
-    "text": "Credit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMolly Tseng\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\n\n\n\n\nMolly Tseng\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit dashboard.\n\n\n\nMolly Tseng\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMolly Tseng\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nRetail BI Pipeline on Databricks\n\n\nMedallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey, feeding a three-page Databricks AI/BI dashboard that traces 7%…\n\n\n\nMolly Tseng\n\n\nDec 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nMolly Tseng\n\n\nJan 25, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Retail BI Pipeline on Databricks\n\n\nMedallion architecture, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey, feeding a three-page Databricks AI/BI…\n\n\n\nDec 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit…\n\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCredit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nJan 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\nA slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and…\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\nA visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region.\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",

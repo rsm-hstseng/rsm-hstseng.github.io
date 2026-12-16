@@ -1,13 +1,20 @@
 ---
-title: "My Projects"
+title: "Projects"
+subtitle: "Case studies in data engineering, business intelligence and machine learning."
+toc: false
 listing:
   contents:
-    - projects/project1/index.qmd
-    - projects/project2/index.qmd
-    - projects/project3/index.qmd
+    - projects/project7/index.qmd
+    - projects/project6/index.qmd
     - projects/project4/index.qmd
     - projects/project5/index.qmd
-    - projects/project6/index.qmd
-    - projects/project7/index.qmd
+    - projects/project3/index.qmd
+    - projects/project2/index.qmd
+    - projects/project1/index.qmd
   type: grid
+  sort: false
+  fields: [image, title, description, date]
+  max-description-length: 150
+  image-height: 170px
+  grid-columns: 3
 ---
